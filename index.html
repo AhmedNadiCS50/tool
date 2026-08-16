@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>أداة دمج الصور و PDF الاحترافية | برعاية أحمد</title>
+  <meta name="description" content="أداة احترافية ومجانية لدمج الصور وصفحات الـ PDF محلياً بالكامل داخل المتصفح مع شبكة الكولاج، الفلاتر، العلامات المائية، وتصدير PDF و ZIP بخصوصية 100%." />
+  
+  <!-- PWA Manifest & Theme -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%236366f1'/><circle cx='40' cy='35' r='12' fill='white'/><path d='M15 80 L50 45 L85 80' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <!-- خطوط Google Fonts العربية الحديثة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@700&family=Tajawal:wght@700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css?v=4.0" />
+</head>
+<body data-theme-color="indigo" class="dark-theme">
+
+  <!-- خلفية حية متوهجة ومتحركة بألوان زاهية -->
+  <div class="ambient-background" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="ambient-grid-overlay"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="3" ry="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1><span class="gradient-text">أداة دمج الصور و PDF الاحترافية</span></h1>
+          </div>
+          <p class="subtitle">اجمع صورك ومستنداتك مع خيارات الكولاج، الفلاتر، والعلامة المائية بخصوصية وأمان 100%</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- شارة الرعاية -->
+        <div class="sponsor-badge" title="برعاية أحمد مشرف الجروب">
+          <span>✨</span>
+          <span>برعاية <strong class="sponsor-name">أحمد</strong> • مشرف الجروب</span>
+          <span>👑</span>
+        </div>
+
+        <!-- مغير ألوان السمة -->
+        <div class="theme-colors-palette" title="اختر لون السمة المفضل">
+          <button class="theme-color-dot active" data-color="indigo" style="--c:#6366f1;" aria-label="بنفسجي نيون"></button>
+          <button class="theme-color-dot" data-color="emerald" style="--c:#10b981;" aria-label="زمردي"></button>
+          <button class="theme-color-dot" data-color="rose" style="--c:#f43f5e;" aria-label="وردي ياقوتي"></button>
+          <button class="theme-color-dot" data-color="amber" style="--c:#f59e0b;" aria-label="ذهبي"></button>
+          <button class="theme-color-dot" data-color="cyan" style="--c:#06b6d4;" aria-label="سماوي"></button>
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn" aria-label="تبديل المظهر" title="تبديل المظهر الداكن / الفاتح">
+          <svg id="moonIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="sunIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- منطقة رفع الملفات ولصقها -->
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="اضغط أو اسحب الملفات هنا لرفعها">
+      <div class="dropzone-inner">
+        <div class="upload-icon-circle">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+            <path d="M12 12v9"/>
+            <path d="m8 16 4-4 4 4"/>
+          </svg>
+        </div>
+        <p class="drop-primary">اضغط هنا لاختيار الصور أو ملفات الـ PDF أو اسحبها وأفلتها هنا</p>
+        <div class="drop-badges">
+          <span class="badge badge-cyan">JPG, PNG, WebP</span>
+          <span class="badge badge-rose">PDF صفحات كاملة</span>
+          <span class="badge badge-gold">لصق مباشر (Ctrl+V) 📋</span>
+        </div>
+        <div class="drop-actions-row">
+          <button id="loadDemoBtn" class="btn-demo" type="button" title="تجربة الأداة فوراً بصور نموذجية جاهزة">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            تجربة صور توضيحية جاهزة (Demo)
+          </button>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*,application/pdf" multiple hidden />
+    </div>
+
+    <!-- مؤشر التحميل ومعالجة الصفحات -->
+    <div id="status" class="status">
+      <div class="status-header">
+        <span class="spinner"></span>
+        <span id="statusText">جاري تجهيز الملفات...</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- رسائل التنبيه والتحذير -->
+    <div id="warning" class="warning">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span id="warningText"></span>
+    </div>
+
+    <!-- شريط أدوات القائمة -->
+    <div id="listToolbar" class="list-toolbar" hidden>
+      <div class="list-title-group">
+        <span id="countLabel" class="count-badge">0 عناصر</span>
+        <span class="drag-hint">اسحب العناصر لإعادة ترتيبها • أزرار التحكم بالتدوير والحذف أسفل كل صورة</span>
+      </div>
+      <div class="list-actions">
+        <button id="addMoreBtn" class="btn-sm btn-ghost">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          إضافة المزيد
+        </button>
+        <button id="clearAllBtn" class="btn-sm btn-danger-ghost">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          مسح الكل
+        </button>
+      </div>
+    </div>
+
+    <!-- شبكة المصغرات (Sortable) -->
+    <div id="thumbs" class="thumbs"></div>
+
+    <!-- لوحة إعدادات وخيارات الدمج المتقدمة -->
+    <div id="settingsCard" class="settings-card" hidden>
+      <!-- تبويبات أقسام الإعدادات -->
+      <div class="settings-tabs">
+        <button class="tab-btn active" data-tab="tab-layout">
+          <span class="tab-dot" style="background:#6366f1;"></span>
+          طريقة الدمج والتخطيط
+        </button>
+        <button class="tab-btn" data-tab="tab-style">
+          <span class="tab-dot" style="background:#ec4899;"></span>
+          المظهر والحواف والخلفية
+        </button>
+        <button class="tab-btn" data-tab="tab-filters">
+          <span class="tab-dot" style="background:#06b6d4;"></span>
+          الفلاتر والتحسين
+        </button>
+        <button class="tab-btn" data-tab="tab-watermark">
+          <span class="tab-dot" style="background:#f59e0b;"></span>
+          العلامة المائية والترقيم
+        </button>
+        <button class="tab-btn" data-tab="tab-presets">
+          <span class="tab-dot" style="background:#10b981;"></span>
+          المقاسات والقوالب
+        </button>
+        <button class="tab-btn" data-tab="tab-text">
+          <span class="tab-dot" style="background:#f43f5e;"></span>
+          نص على الصورة
+        </button>
+        <button class="tab-btn" data-tab="tab-export">
+          <span class="tab-dot" style="background:#8b5cf6;"></span>
+          خيارات التصدير والدقة
+        </button>
+      </div>
+
+      <!-- شريط حفظ واستعادة الإعدادات -->
+      <div class="settings-save-bar">
+        <button id="saveSettingsBtn" class="btn-sm btn-ghost" title="حفظ الإعدادات الحالية للاستخدام لاحقاً">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          حفظ الإعدادات
+        </button>
+        <button id="resetSettingsBtn" class="btn-sm btn-danger-ghost" title="استعادة الإعدادات الافتراضية">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          إعادة تعيين
+        </button>
+        <span id="settingsSavedMsg" class="settings-saved-msg">✅ تم حفظ الإعدادات بنجاح!</span>
+      </div>
+
+      <!-- محتوى التبويبات -->
+      <div class="tab-panels">
+        
+        <!-- 1. تبويب طريقة الدمج -->
+        <div id="tab-layout" class="tab-panel active">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label">نمط الدمج الرئيسي</label>
+              <div class="pill-buttons">
+                <button id="modeVertical" class="pill-btn active" data-mode="vertical">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="8" x="3" y="3" rx="1"/><rect width="18" height="8" x="3" y="13" rx="1"/></svg>
+                  رأسي (طولي)
+                </button>
+                <button id="modeHorizontal" class="pill-btn" data-mode="horizontal">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="18" x="3" y="3" rx="1"/><rect width="8" height="18" x="13" y="3" rx="1"/></svg>
+                  أفقي (عرضي)
+                </button>
+                <button id="modeGrid" class="pill-btn" data-mode="grid">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                  شبكة (كولاج)
+                </button>
+              </div>
+            </div>
+
+            <!-- عدد الأعمدة في الشبكة -->
+            <div id="gridColsGroup" class="setting-group" style="display:none;">
+              <div class="setting-label-row">
+                <label for="gridColsRange" class="setting-label">عدد الأعمدة في الشبكة</label>
+                <span id="gridColsValue" class="value-badge badge-indigo">2 أعمدة</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="gridColsRange" min="2" max="6" value="2" step="1" />
+              </div>
+            </div>
+
+            <!-- أسلوب ضبط ملاءمة الصور في الشبكة -->
+            <div id="gridFitGroup" class="setting-group" style="display:none;">
+              <label class="setting-label">ملاءمة أبعاد الصور في الكولاج</label>
+              <div class="pill-buttons">
+                <button class="pill-btn active" data-gridfit="fit">ملاءمة طبيعية (Fit)</button>
+                <button class="pill-btn" data-gridfit="fill">ملء وتوسيط (Cover)</button>
+              </div>
+            </div>
+
+            <!-- المسافة الفاصلة والتبطين -->
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="gapRange" class="setting-label">المسافة الفاصلة بين الصور (Gap)</label>
+                <span id="gapValue" class="value-badge badge-indigo">10 px</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="gapRange" min="0" max="80" value="10" step="2" />
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="paddingRange" class="setting-label">الهامش الخارجي للإطار (Outer Margin)</label>
+                <span id="paddingValue" class="value-badge badge-indigo">10 px</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="paddingRange" min="0" max="80" value="10" step="2" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. تبويب المظهر والحواف والخلفية -->
+        <div id="tab-style" class="tab-panel">
+          <div class="settings-grid">
+            <!-- استدارة الحواف -->
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="radiusRange" class="setting-label">استدارة زوايا الصور (Radius)</label>
+                <span id="radiusValue" class="value-badge badge-rose">0 px</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="radiusRange" min="0" max="60" value="0" step="2" />
+              </div>
+            </div>
+
+            <!-- لون الخلفية -->
+            <div class="setting-group">
+              <label class="setting-label">لون خلفية الدمج</label>
+              <div class="color-options">
+                <button class="color-btn active" data-color="#ffffff" style="background:#ffffff;" title="أبيض"></button>
+                <button class="color-btn" data-color="#0f172a" style="background:#0f172a;" title="داكن فاخر"></button>
+                <button class="color-btn" data-color="#4f46e5" style="background:#4f46e5;" title="بنفسجي ملكي"></button>
+                <button class="color-btn" data-color="#059669" style="background:#059669;" title="زمردي"></button>
+                <button class="color-btn" data-color="#e11d48" style="background:#e11d48;" title="ياقوتي"></button>
+                <button class="color-btn transparent-btn" data-color="transparent" title="شفاف (PNG و WebP)"></button>
+                <div class="custom-color-wrap" title="اختر لوناً مخصصاً">
+                  <input type="color" id="customColorInput" value="#6366f1" />
+                  <label for="customColorInput" class="custom-color-label">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- سمك الإطار -->
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="borderWidthRange" class="setting-label">سماكة الإطار الخارجي لكل صورة</label>
+                <span id="borderWidthValue" class="value-badge badge-rose">0 px</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="borderWidthRange" min="0" max="25" value="0" step="1" />
+              </div>
+            </div>
+
+            <!-- لون الإطار -->
+            <div class="setting-group">
+              <label class="setting-label">لون الإطار</label>
+              <div class="color-options">
+                <button class="border-color-btn active" data-color="#0f172a" style="background:#0f172a; width:28px; height:28px; border-radius:6px;" title="داكن"></button>
+                <button class="border-color-btn" data-color="#ffffff" style="background:#ffffff; width:28px; height:28px; border-radius:6px; border:1px solid #cbd5e1;" title="أبيض"></button>
+                <button class="border-color-btn" data-color="#6366f1" style="background:#6366f1; width:28px; height:28px; border-radius:6px;" title="بنفسجي"></button>
+                <button class="border-color-btn" data-color="#f59e0b" style="background:#f59e0b; width:28px; height:28px; border-radius:6px;" title="ذهبي"></button>
+                <div class="custom-color-wrap" title="اختر لون إطار مخصص" style="width:28px; height:28px;">
+                  <input type="color" id="customBorderColorInput" value="#0f172a" />
+                  <label for="customBorderColorInput" class="custom-color-label">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- الظل -->
+            <div class="setting-group">
+              <label class="setting-label">تأثير الظل ثلاثي الأبعاد</label>
+              <div class="pill-buttons">
+                <button class="pill-btn active" data-shadow="none">بدون ظل</button>
+                <button class="pill-btn" data-shadow="soft">ظل ناعم</button>
+                <button class="pill-btn" data-shadow="medium">ظل عميق</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. تبويب الفلاتر والتحسين -->
+        <div id="tab-filters" class="tab-panel">
+          <div class="settings-grid">
+            <div class="setting-group" style="grid-column: 1 / -1;">
+              <label class="setting-label">فلاتر الألوان وتحسين المستندات</label>
+              <div class="pill-buttons">
+                <button class="pill-btn filter-btn active" data-filter="none">🎨 أصلي (بدون فلتر)</button>
+                <button class="pill-btn filter-btn" data-filter="scan">📄 ماسح ضوئي نقي (Document Scan)</button>
+                <button class="pill-btn filter-btn" data-filter="grayscale">⚫ أبيض وأسود فوتوغرافي</button>
+                <button class="pill-btn filter-btn" data-filter="vibrant">🌈 ألوان زاهية ومشبعة</button>
+                <button class="pill-btn filter-btn" data-filter="sepia">📜 سيبيا كلاسيكي دافئ</button>
+                <button class="pill-btn filter-btn" data-filter="cold">❄️ نغمة باردة سينمائية</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. تبويب العلامة المائية والترقيم -->
+        <div id="tab-watermark" class="tab-panel">
+          <div class="settings-grid">
+            <!-- ترقيم الصور -->
+            <div class="setting-group">
+              <label class="setting-label">ترقيم الصور المتسلسل</label>
+              <div class="pill-buttons">
+                <button id="pageNumbersOff" class="pill-btn active">إيقاف</button>
+                <button id="pageNumbersOn" class="pill-btn">تفعيل الترقيم (1، 2، 3...)</button>
+              </div>
+            </div>
+
+            <!-- نص العلامة المائية -->
+            <div class="setting-group">
+              <label for="watermarkTextInput" class="setting-label">نص العلامة المائية (حقوق الملكية / الشعار)</label>
+              <input type="text" id="watermarkTextInput" class="text-input" placeholder="مثال: برعاية أحمد • أو اسم قناتك / شركتك" />
+            </div>
+
+            <!-- موضع العلامة المائية -->
+            <div class="setting-group">
+              <label class="setting-label">موضع العلامة المائية</label>
+              <div class="pill-buttons">
+                <button class="pill-btn active" data-wmpos="bottom-right">أسفل اليمين</button>
+                <button class="pill-btn" data-wmpos="bottom-left">أسفل اليسار</button>
+                <button class="pill-btn" data-wmpos="center">في المنتصف</button>
+                <button class="pill-btn" data-wmpos="diagonal">تكرار مائل ممتد</button>
+              </div>
+            </div>
+
+            <!-- شفافية العلامة المائية -->
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="watermarkOpacityRange" class="setting-label">شفافية العلامة المائية</label>
+                <span id="watermarkOpacityValue" class="value-badge badge-gold">30%</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="watermarkOpacityRange" min="5" max="100" value="30" step="5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. تبويب المقاسات والقوالب -->
+        <div id="tab-presets" class="tab-panel">
+          <div class="settings-grid">
+            <div class="setting-group" style="grid-column: 1 / -1;">
+              <label class="setting-label">مقاسات وقوالب جاهزة للسوشيال ميديا والطباعة</label>
+              <div class="pill-buttons">
+                <button class="pill-btn preset-btn active" data-preset="auto">✨ حجم تلقائي متكيف (Auto)</button>
+                <button class="pill-btn preset-btn" data-preset="a4">📄 مستند A4 عمودي</button>
+                <button class="pill-btn preset-btn" data-preset="square">🟦 مربع إنستغرام (1:1)</button>
+                <button class="pill-btn preset-btn" data-preset="story">📱 ستوري وريلز (9:16)</button>
+                <button class="pill-btn preset-btn" data-preset="fhd">🖥️ شاشة عريضة Full HD (16:9)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. تبويب نص على الصورة -->
+        <div id="tab-text" class="tab-panel">
+          <div class="settings-grid">
+            <div class="setting-group" style="grid-column: 1 / -1;">
+              <label for="overlayTextInput" class="setting-label">النص المكتوب على الصورة (يدعم أسطر متعددة)</label>
+              <textarea id="overlayTextInput" class="text-input" rows="2" placeholder="اكتب عنواناً أو نصاً ترغب في إضافته على التصميم..."></textarea>
+            </div>
+
+            <!-- نوع الخط العربي -->
+            <div class="setting-group">
+              <label for="overlayFontFamily" class="setting-label">نوع الخط العربي</label>
+              <select id="overlayFontFamily" class="select-input">
+                <option value="'Cairo', sans-serif">خط Cairo (حديث وعصري)</option>
+                <option value="'Tajawal', sans-serif">خط Tajawal (أنيق وانسيابي)</option>
+                <option value="'Amiri', serif">خط Amiri (كلاسيكي ورسمي)</option>
+              </select>
+            </div>
+
+            <!-- حجم الخط ولونه -->
+            <div class="setting-group">
+              <div class="setting-label-row">
+                <label for="overlayFontSize" class="setting-label">حجم الخط</label>
+                <span id="overlayFontSizeValue" class="value-badge badge-rose">48 px</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="overlayFontSize" min="16" max="140" value="48" step="2" />
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">لون النص</label>
+              <div class="color-options">
+                <button class="overlay-color-btn active" data-color="#ffffff" style="background:#ffffff; width:28px; height:28px; border-radius:6px; border:1px solid #cbd5e1;"></button>
+                <button class="overlay-color-btn" data-color="#0f172a" style="background:#0f172a; width:28px; height:28px; border-radius:6px;"></button>
+                <button class="overlay-color-btn" data-color="#f59e0b" style="background:#f59e0b; width:28px; height:28px; border-radius:6px;"></button>
+                <button class="overlay-color-btn" data-color="#ec4899" style="background:#ec4899; width:28px; height:28px; border-radius:6px;"></button>
+                <input type="color" id="overlayColorCustom" value="#ffffff" style="width:28px; height:28px; border:none; cursor:pointer;" />
+              </div>
+            </div>
+
+            <!-- موضع النص -->
+            <div class="setting-group">
+              <label class="setting-label">موضع النص</label>
+              <div class="pill-buttons">
+                <button class="pill-btn overlay-pos-btn active" data-pos="bottom-center">أسفل المنتصف</button>
+                <button class="pill-btn overlay-pos-btn" data-pos="top-center">أعلى المنتصف</button>
+                <button class="pill-btn overlay-pos-btn" data-pos="center">في المنتصف</button>
+              </div>
+            </div>
+
+            <!-- خلفية النص -->
+            <div class="setting-group">
+              <label class="setting-label">شارة خلفية النص</label>
+              <div class="pill-buttons">
+                <button class="pill-btn overlay-bg-btn active" data-bg="none">بدون خلفية</button>
+                <button class="pill-btn overlay-bg-btn" data-bg="dark">داكنة شفافة</button>
+                <button class="pill-btn overlay-bg-btn" data-bg="light">فاتحة ناصعة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. تبويب خيارات التصدير والدقة -->
+        <div id="tab-export" class="tab-panel">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label">صيغة التصدير الأساسية</label>
+              <div class="pill-buttons">
+                <button id="formatPng" class="pill-btn active" data-format="png">PNG (دقة قصوى)</button>
+                <button id="formatJpg" class="pill-btn" data-format="jpg">JPG (حجم مضغوط)</button>
+                <button id="formatWebp" class="pill-btn" data-format="webp">WebP (حديث وسريع)</button>
+                <button id="formatPdf" class="pill-btn" data-format="pdf">PDF (مستند إلكتروني)</button>
+              </div>
+            </div>
+
+            <!-- نمط تصدير الـ PDF -->
+            <div id="pdfModeGroup" class="setting-group" style="display:none;">
+              <label class="setting-label">طريقة حفظ الـ PDF</label>
+              <div class="pill-buttons">
+                <button id="pdfSinglePageBtn" class="pill-btn active" data-pdfmode="single">صفحة واحدة مدمجة</button>
+                <button id="pdfMultiPageBtn" class="pill-btn" data-pdfmode="multi">مستند متعدد الصفحات</button>
+              </div>
+            </div>
+
+            <!-- جودة الضغط -->
+            <div id="qualityGroup" class="setting-group" style="display:none;">
+              <div class="setting-label-row">
+                <label for="qualityRange" class="setting-label">جودة الضغط للصورة</label>
+                <span id="qualityValue" class="value-badge badge-emerald">85%</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="qualityRange" min="20" max="100" value="85" step="5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- شريط الإحصائيات الفورية والمقاييس -->
+    <div id="statsBar" class="stats-bar" hidden>
+      <div class="stat-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+        <span id="statFiles">0 ملفات</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span id="statSize">0 KB</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <span id="statDims">-- × --</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <span id="statMp">0 MP</span>
+      </div>
+    </div>
+
+    <!-- المعاينة التفاعلية والنتيجة النهائية -->
+    <div class="canvas-section">
+      <div class="canvas-wrap" id="canvasWrap">
+        <!-- شريط أدوات التكبير على المعاينة -->
+        <div id="canvasToolbar" class="canvas-toolbar" style="display:none;">
+          <button id="zoomInBtn" class="canvas-tool-btn" title="تكبير">+</button>
+          <button id="zoomResetBtn" class="canvas-tool-btn" title="إعادة الحجم">100%</button>
+          <button id="zoomOutBtn" class="canvas-tool-btn" title="تصغير">-</button>
+        </div>
+
+        <canvas id="canvas"></canvas>
+        
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+          </div>
+          <p>أضف بعض الصور أو صفحات الـ PDF وستظهر المعاينة المباشرة التفاعلية هنا فوراً</p>
+        </div>
+
+        <div id="canvasOverlay" class="canvas-overlay" title="اضغط للمعاينة بملء الشاشة">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+          </svg>
+          <span>معاينة مكبرة</span>
+        </div>
+      </div>
+
+      <div id="resultInfo" class="result-info" hidden>
+        <div class="info-item">
+          <span class="info-label">الأبعاد التقديرية للتصدير:</span>
+          <span id="dimensionsLabel" class="info-value">-- × -- px</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">الحجم المتوقع للملف:</span>
+          <span id="fileSizeLabel" class="info-value">-- KB</span>
+        </div>
+      </div>
+
+      <!-- أزرار التنزيل والمشاركة وتصدير الـ ZIP -->
+      <div id="downloadGroup" class="download-group" hidden>
+        <button id="downloadBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span id="downloadBtnText">تنزيل الصورة المدمجة</span>
+        </button>
+        <button id="downloadZipBtn" class="btn btn-zip" title="تنزيل جميع الصور الفردية كملف ZIP مضغوط">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><polyline points="10 12 15 12 15 7"/><line x1="10" y1="18" x2="10" y2="12"/><line x1="14" y1="18" x2="14" y2="18"/></svg>
+          تنزيل ZIP
+        </button>
+        <button id="shareBtn" class="btn btn-secondary" title="مشاركة الملف المدمج">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          مشاركة
+        </button>
+      </div>
+    </div>
+
+    <!-- نافذة المعاينة المكبرة (Lightbox) -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" style="display:none;">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="lightbox-content">
+        <div class="lightbox-header">
+          <span class="lightbox-title">معاينة النتيجة بدقة كاملة (Full Resolution)</span>
+          <button id="lightboxClose" class="icon-btn" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightboxImg" alt="معاينة كاملة للتصميم المدمج" />
+        </div>
+      </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="app-footer">
+      <div class="footer-sponsor-card">
+        <span>👑</span>
+        <span>تم التطوير والإشراف برعاية <strong class="highlight-name">أحمد — مشرف الجروب</strong></span>
+        <span>✨</span>
+      </div>
+      <p class="footer-sub">معالجة فورية وآمنة 100% داخل المتصفح • تدعم العمل دون إنترنت (PWA)</p>
+    </footer>
+  </div>
+
+  <!-- المكتبات الخارجية عبر CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="script.js?v=4.0"></script>
+</body>
+</html>

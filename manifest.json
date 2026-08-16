@@ -1,0 +1,19 @@
+{
+  "name": "أداة دمج الصور و PDF الاحترافية",
+  "short_name": "دمج الصور و PDF",
+  "description": "أداة ويب سريعة وآمنة محلياً لدمج وتعديل الصور وملفات الـ PDF مع خيارات متقدمة وعمل دون إنترنت.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#4f46e5",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%234f46e5'/><circle cx='40' cy='35' r='12' fill='white'/><path d='M15 80 L50 45 L85 80' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
